@@ -34,8 +34,9 @@ const config: Config = {
         },
         // Surfaces retinted toward the brand hue (green): very light green page,
         // near-white raised cards, near-black green-tinted ink for contrast pop.
-        cream: '#EFF5E8',
+        cream: '#F7FBF3',
         paper: '#FCFEFA',
+        sage: '#EAF2DF',
         ink: '#161A11',
         muted: '#586051',
         rule: '#DDE6D1',

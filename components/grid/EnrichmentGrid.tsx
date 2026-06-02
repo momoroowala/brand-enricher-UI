@@ -112,7 +112,8 @@ export default function EnrichmentGrid() {
         suppressRowClickSelection
         onGridReady={onGridReady}
         onSelectionChanged={onSelectionChanged}
-        animateRows
+        animateRows={false}
+        suppressColumnMoveAnimation
         stopEditingWhenCellsLoseFocus
         enableCellTextSelection
         rowHeight={40}

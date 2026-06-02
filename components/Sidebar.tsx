@@ -25,7 +25,7 @@ export default function Sidebar() {
   const fileRef = useRef<HTMLInputElement>(null);
 
   return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-rule bg-cream/60">
+    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-rule bg-sage">
       {/* Wordmark */}
       <div className="flex items-center gap-2.5 px-4 py-4">
         <div className="flex h-8 w-8 items-center justify-center rounded-md bg-olive-700 text-cream">

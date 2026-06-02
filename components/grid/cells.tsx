@@ -46,9 +46,9 @@ export function ValueCell(params: ICellRendererParams) {
     );
   }
 
-  const justFilled = status === 'justfilled';
-  const flash = justFilled ? 'animate-flash-ok rounded px-1 -mx-1' : '';
-  const pop = justFilled ? 'animate-value-pop' : '';
+  // Freshly-enriched cells get an in-place green highlight that fades — no
+  // vertical movement, the value just appears where it belongs.
+  const flash = status === 'justfilled' ? 'animate-flash-ok rounded px-1 -mx-1' : '';
 
   if (field?.isUrl) {
     return (
@@ -57,7 +57,7 @@ export function ValueCell(params: ICellRendererParams) {
         target="_blank"
         rel="noopener noreferrer"
         onClick={(e) => e.stopPropagation()}
-        className={`group inline-flex max-w-full items-center gap-1 truncate text-terra-600 hover:text-terra-700 ${flash} ${pop}`}
+        className={`group inline-flex max-w-full items-center gap-1 truncate text-terra-600 hover:text-terra-700 ${flash}`}
         title={value}
       >
         <span className="truncate">{prettyUrl(value)}</span>
@@ -67,7 +67,7 @@ export function ValueCell(params: ICellRendererParams) {
   }
 
   return (
-    <span className={`truncate text-ink ${flash} ${pop}`} title={value}>
+    <span className={`truncate text-ink ${flash}`} title={value}>
       {value}
     </span>
   );
