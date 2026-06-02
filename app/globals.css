@@ -13,7 +13,7 @@
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: only light;
     --bg-page: #f7fbf3;
     --bg-paper: #fcfefa;
     --rule: #dde6d1;
