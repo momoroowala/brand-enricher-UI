@@ -29,18 +29,16 @@ export function ValueCell(params: ICellRendererParams) {
   const status = statusOf(row, key);
 
   if (status === 'enriching') {
-    return (
-      <div className="shimmer h-5 w-[70%] rounded bg-surface-100" aria-label="Enriching" />
-    );
+    return <div className="skeleton shimmer h-4 w-[80%]" aria-label="Enriching" />;
   }
 
   if (!value && status === 'notfound') {
-    return <NotFoundCell row={row} fieldKey={key} />;
+    return <BlankCell row={row} />;
   }
 
   if (!value) {
     return (
-      <span className="text-surface-300 select-none" aria-label="Missing">
+      <span className="select-none text-[#aab897]" aria-label="Missing">
         ┄┄┄
       </span>
     );
@@ -73,22 +71,21 @@ export function ValueCell(params: ICellRendererParams) {
   );
 }
 
-function NotFoundCell({ row, fieldKey }: { row: LeadRow; fieldKey: string }) {
+// Came back empty: just a blank box. Hover reveals a quiet retry affordance.
+function BlankCell({ row }: { row: LeadRow }) {
   const enrichRows = useStore((s) => s.enrichRows);
   return (
-    <span className="inline-flex items-center gap-1.5 text-warn">
-      <span className="text-2xs font-semibold uppercase tracking-wide">not found</span>
-      <button
-        onClick={(e) => {
-          e.stopPropagation();
-          enrichRows([row.id], 'full');
-        }}
-        title="Retry this field"
-        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-muted hover:bg-surface-100 hover:text-ink"
-      >
-        <RotateCw size={11} />
-      </button>
-    </span>
+    <button
+      onClick={(e) => {
+        e.stopPropagation();
+        enrichRows([row.id], 'full');
+      }}
+      title="No result found — click to retry"
+      className="group inline-flex items-center gap-1.5"
+    >
+      <span className="inline-block h-4 w-16 rounded-sm border border-dashed border-[#c6d4b4]" />
+      <RotateCw size={11} className="text-muted opacity-0 transition-opacity group-hover:opacity-70" />
+    </button>
   );
 }
 

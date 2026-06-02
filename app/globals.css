@@ -146,7 +146,12 @@
     text-wrap: balance;
   }
 
-  /* Shimmer band for "enriching" cells */
+  /* Skeleton + shimmer for "enriching" cells. The base sits a shade off the
+     sage grid so it's visible; a light sweep travels across it. */
+  .skeleton {
+    background-color: #d6e2c6;
+    border-radius: 4px;
+  }
   .shimmer {
     position: relative;
     overflow: hidden;
@@ -159,10 +164,10 @@
     background: linear-gradient(
       90deg,
       transparent,
-      rgba(92, 107, 94, 0.14),
+      rgba(255, 255, 255, 0.6),
       transparent
     );
-    animation: shimmer 1.25s infinite;
+    animation: shimmer 1.1s infinite;
   }
 }
 
