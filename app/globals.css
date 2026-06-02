@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AG Grid base + quartz theme (we re-skin the CSS vars below to olive/cream) */
+@import 'ag-grid-community/styles/ag-grid.css';
+@import 'ag-grid-community/styles/ag-theme-quartz.css';
+
+/* ─── Brand Enrichment Theme ──────────────────────────────────
+   Olive + terracotta on cream. Warm stone surfaces.
+   Shared with infra/bobby-central. No purple, no glass.
+   ─────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-page: #eff5e8;
+    --bg-paper: #fcfefa;
+    --rule: #dde6d1;
+    --ink: #161a11;
+    --muted: #586051;
+    --olive: #5c6b5e;
+    --olive-deep: #3c4a3e;
+    --terra: #9b4a3a;
+    /* Soft green vignette so the very-light-green page reads as intentional */
+    --bg-grad: radial-gradient(1200px 680px at 78% -8%, #e6f0d9 0%, transparent 60%),
+      radial-gradient(900px 600px at 6% 108%, #e9f1de 0%, transparent 55%);
+  }
+
+  html,
+  body {
+    background: var(--bg-page);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow: hidden; /* the app owns its own scroll regions */
+  }
+
+  ::selection {
+    background: rgba(92, 107, 94, 0.18);
+    color: var(--ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(31, 27, 22, 0.14);
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(31, 27, 22, 0.24);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-feature-settings: 'ss01';
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .label-caps {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  /* ── AG Grid re-skin: quartz vars → olive/cream ────────────── */
+  .ag-theme-quartz.ag-theme-atp {
+    --ag-background-color: #fcfefa;
+    --ag-foreground-color: #161a11;
+    --ag-border-color: #e1e9d6;
+    --ag-secondary-border-color: #e9efe0;
+    --ag-header-background-color: #ecf2e3;
+    --ag-header-foreground-color: #586051;
+    --ag-odd-row-background-color: #f5f9ee;
+    --ag-row-hover-color: rgba(92, 107, 94, 0.09);
+    --ag-selected-row-background-color: rgba(95, 122, 82, 0.14);
+    --ag-range-selection-border-color: var(--olive);
+    --ag-input-focus-border-color: var(--olive);
+    --ag-checkbox-checked-color: var(--olive);
+    --ag-checkbox-unchecked-color: #b9b0a0;
+    --ag-font-family: var(--font-inter), system-ui, sans-serif;
+    --ag-font-size: 13px;
+    --ag-grid-size: 6px;
+    --ag-row-height: 40px;
+    --ag-header-height: 40px;
+    --ag-cell-horizontal-padding: 12px;
+    --ag-borders: solid 1px;
+    --ag-wrapper-border-radius: 10px;
+    --ag-header-column-resize-handle-color: #d6ccb8;
+  }
+  .ag-theme-atp .ag-header-cell-text {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ag-theme-atp .ag-row {
+    font-size: 13px;
+  }
+  .ag-theme-atp .ag-cell {
+    display: flex;
+    align-items: center;
+  }
+}
+
+@layer utilities {
+  .grain::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.022;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Shimmer band for "enriching" cells */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(92, 107, 94, 0.14),
+      transparent
+    );
+    animation: shimmer 1.25s infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::before {
+    display: none;
+  }
+  .shimmer::after {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
