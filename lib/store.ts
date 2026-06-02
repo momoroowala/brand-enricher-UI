@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 import type {
-  LeadList, LeadRow, Settings, ImportDraft, ModalKind, EnrichDepth, EnrichRun, CellStatus,
+  LeadList, LeadRow, Settings, ImportDraft, ModalKind, EnrichDepth, EnrichRun,
 } from './types';
 import { seedLists } from './mockData';
 import { autoDetectMapping } from './mapping';
@@ -73,7 +73,7 @@ const DEFAULT_SETTINGS: Settings = {
   prospeoCredits: null,
 };
 
-const CONCURRENCY = 4;
+const CONCURRENCY = 10;
 
 export const useStore = create<State>((set, get) => ({
   hydrated: false,
@@ -210,27 +210,6 @@ export const useStore = create<State>((set, get) => ({
     if (!listId || rowIds.length === 0) return;
     const settings = get().settings;
 
-    // ── set every targeted cell to "enriching" up front ──
-    const setRowStatus = (rowId: string, patch: Record<string, CellStatus | undefined>) =>
-      set((s) => ({
-        lists: s.lists.map((l) =>
-          l.id !== listId
-            ? l
-            : {
-                ...l,
-                rows: l.rows.map((r) => {
-                  if (r.id !== rowId) return r;
-                  const status = { ...r.status };
-                  for (const [k, v] of Object.entries(patch)) {
-                    if (v === undefined) delete status[k];
-                    else status[k] = v;
-                  }
-                  return { ...r, status };
-                }),
-              },
-        ),
-      }));
-
     const applyResult = (rowId: string, values: Record<string, string>, notFound: string[]) =>
       set((s) => ({
         lists: s.lists.map((l) =>
@@ -260,18 +239,32 @@ export const useStore = create<State>((set, get) => ({
     const list = get().lists.find((l) => l.id === listId)!;
     const rowsToRun = list.rows.filter((r) => rowIds.includes(r.id));
 
-    set({
-      enrichRun: { active: true, depth, total: rowsToRun.length, done: 0, found: 0, notFound: 0 },
-      modal: null,
-    });
-
-    // mark enriching
+    // Single synchronous update: close the modal AND light up every empty
+    // target cell with the "enriching" animation in the same render — so the
+    // particles appear the instant Enrich is pressed, with no per-row jank.
+    const enrichingByRow = new Map<string, string[]>();
     for (const r of rowsToRun) {
       const planned = plannedFields(r, depth, settings);
-      const patch: Record<string, CellStatus> = {};
-      for (const k of planned) patch[k] = 'enriching';
-      if (Object.keys(patch).length) setRowStatus(r.id, patch);
+      if (planned.length) enrichingByRow.set(r.id, planned);
     }
+    set((s) => ({
+      modal: null,
+      enrichRun: { active: true, depth, total: rowsToRun.length, done: 0, found: 0, notFound: 0 },
+      lists: s.lists.map((l) =>
+        l.id !== listId
+          ? l
+          : {
+              ...l,
+              rows: l.rows.map((r) => {
+                const planned = enrichingByRow.get(r.id);
+                if (!planned) return r;
+                const status = { ...r.status };
+                for (const k of planned) status[k] = 'enriching';
+                return { ...r, status };
+              }),
+            },
+      ),
+    }));
 
     // concurrency-limited run
     let cursor = 0;

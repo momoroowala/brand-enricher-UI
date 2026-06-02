@@ -86,8 +86,10 @@ export async function simulateEnrichRow(
   const notFound: string[] = [];
   const creditsUsed = { hunter: 0, prospeo: 0 };
 
-  // Realistic-feeling latency per row.
-  await sleep(550 + Math.random() * 950);
+  // Deliberate latency so the loading animation is clearly visible and the run
+  // feels like it's really fetching (AI / n8n flow). ~1.4–2.8s per row; with
+  // the worker pool this keeps a full list inside the ~5–10s window.
+  await sleep(1400 + Math.random() * 1400);
 
   const brand = row.values.brand || 'brand';
   for (const key of targets) {

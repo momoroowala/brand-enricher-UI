@@ -114,7 +114,7 @@ export function Modal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.16 }}
         >
-          <div className="absolute inset-0 bg-ink/45 backdrop-blur-[2px]" onClick={onClose} />
+          <div className="absolute inset-0 bg-ink/50" onClick={onClose} />
           <motion.div
             role="dialog"
             aria-modal="true"

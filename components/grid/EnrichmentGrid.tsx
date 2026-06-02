@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useCallback } from 'react';
+import { useMemo, useCallback, useEffect } from 'react';
 import { AgGridReact } from 'ag-grid-react';
 import type { ColDef, GridReadyEvent, SelectionChangedEvent, ValueSetterParams } from 'ag-grid-community';
 import { useStore } from '@/lib/store';
@@ -85,6 +85,13 @@ export default function EnrichmentGrid() {
   const onGridReady = useCallback((e: GridReadyEvent) => {
     gridApiRef.api = e.api;
   }, []);
+
+  // AG Grid only repaints a cell when its *value* changes. Our cells also react
+  // to per-cell status (enriching / not-found / just-filled), which leaves the
+  // value untouched — so force a refresh whenever any row data changes.
+  useEffect(() => {
+    gridApiRef.api?.refreshCells({ force: true });
+  }, [list?.rows]);
 
   const onSelectionChanged = useCallback(
     (e: SelectionChangedEvent) => {

@@ -29,7 +29,7 @@ export function ValueCell(params: ICellRendererParams) {
   const status = statusOf(row, key);
 
   if (status === 'enriching') {
-    return <div className="skeleton shimmer h-4 w-[80%]" aria-label="Enriching" />;
+    return <EnrichParticles />;
   }
 
   if (!value && status === 'notfound') {
@@ -46,7 +46,7 @@ export function ValueCell(params: ICellRendererParams) {
 
   // Freshly-enriched cells get an in-place green highlight that fades — no
   // vertical movement, the value just appears where it belongs.
-  const flash = status === 'justfilled' ? 'animate-flash-ok rounded px-1 -mx-1' : '';
+  const flash = status === 'justfilled' ? 'animate-flash-ok rounded' : '';
 
   if (field?.isUrl) {
     return (
@@ -55,7 +55,7 @@ export function ValueCell(params: ICellRendererParams) {
         target="_blank"
         rel="noopener noreferrer"
         onClick={(e) => e.stopPropagation()}
-        className={`group inline-flex max-w-full items-center gap-1 truncate text-terra-600 hover:text-terra-700 ${flash}`}
+        className={`group flex w-full min-w-0 items-center gap-1 text-terra-600 hover:text-terra-700 ${flash}`}
         title={value}
       >
         <span className="truncate">{prettyUrl(value)}</span>
@@ -65,7 +65,7 @@ export function ValueCell(params: ICellRendererParams) {
   }
 
   return (
-    <span className={`truncate text-ink ${flash}`} title={value}>
+    <span className={`block w-full truncate text-ink ${flash}`} title={value}>
       {value}
     </span>
   );
@@ -86,6 +86,16 @@ function BlankCell({ row }: { row: LeadRow }) {
       <span className="inline-block h-4 w-16 rounded-sm border border-dashed border-[#c6d4b4]" />
       <RotateCw size={11} className="text-muted opacity-0 transition-opacity group-hover:opacity-70" />
     </button>
+  );
+}
+
+// Loading state: a small, GPU-cheap particle rise. Pure CSS (transform/opacity)
+// so it stays smooth even when dozens of cells animate at once.
+function EnrichParticles() {
+  return (
+    <span className="enrich-particles" aria-label="Enriching">
+      <i /><i /><i /><i />
+    </span>
   );
 }
 

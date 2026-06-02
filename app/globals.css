@@ -127,6 +127,12 @@
   .ag-theme-atp .ag-cell {
     display: flex;
     align-items: center;
+    overflow: hidden; /* clip content to the cell so resizing never overlaps neighbours */
+  }
+  /* let flex children shrink so truncation kicks in instead of spilling */
+  .ag-theme-atp .ag-cell > * {
+    min-width: 0;
+    max-width: 100%;
   }
 }
 
@@ -146,34 +152,73 @@
     text-wrap: balance;
   }
 
-  /* Skeleton + shimmer for "enriching" cells. The base sits a shade off the
-     sage grid so it's visible; a light sweep travels across it. */
-  .skeleton {
-    background-color: #d6e2c6;
-    border-radius: 4px;
-  }
-  .shimmer {
+  /* Particle rise for "enriching" cells. Pure transform/opacity so it stays
+     smooth even when dozens of cells animate at once. */
+  .enrich-particles {
     position: relative;
-    overflow: hidden;
+    display: inline-block;
+    width: 72px;
+    height: 18px;
   }
-  .shimmer::after {
+  .enrich-particles::before {
     content: '';
     position: absolute;
-    inset: 0;
-    transform: translateX(-100%);
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.6),
-      transparent
-    );
-    animation: shimmer 1.1s infinite;
+    left: 2px;
+    right: 2px;
+    bottom: 6px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, rgba(92, 107, 94, 0.22), transparent);
+    animation: track-pulse 1.2s ease-in-out infinite;
+  }
+  .enrich-particles i {
+    position: absolute;
+    bottom: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: particle-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .enrich-particles i:nth-child(1) { left: 8%;  background: var(--olive); box-shadow: 0 0 5px rgba(92, 107, 94, 0.55); animation-delay: 0s; }
+  .enrich-particles i:nth-child(2) { left: 33%; background: var(--terra); box-shadow: 0 0 5px rgba(155, 74, 58, 0.5); animation-delay: 0.18s; }
+  .enrich-particles i:nth-child(3) { left: 57%; background: var(--olive); box-shadow: 0 0 5px rgba(92, 107, 94, 0.55); animation-delay: 0.36s; }
+  .enrich-particles i:nth-child(4) { left: 80%; background: var(--terra); box-shadow: 0 0 5px rgba(155, 74, 58, 0.5); animation-delay: 0.54s; }
+}
+
+@keyframes particle-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(3px) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-9px) scale(1);
+  }
+}
+
+@keyframes track-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .grain::before {
     display: none;
+  }
+  /* Keep the loading indicator visible without motion */
+  .enrich-particles i {
+    opacity: 0.65 !important;
+    transform: none !important;
   }
   .shimmer::after {
     animation: none;
