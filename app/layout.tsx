@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${fraunces.variable} ${jetbrains.variable}`}
       style={{ colorScheme: 'light' }}
     >
-      <body className="grain">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

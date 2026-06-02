@@ -31,7 +31,6 @@
   body {
     background: var(--bg-page);
     background-image: var(--bg-grad);
-    background-attachment: fixed;
     color: var(--ink);
     font-feature-settings: 'ss01', 'cv11';
     -webkit-font-smoothing: antialiased;
@@ -93,15 +92,15 @@
 
   /* ── AG Grid re-skin: quartz vars → olive/cream ────────────── */
   .ag-theme-quartz.ag-theme-atp {
-    --ag-background-color: #fcfefa;
+    --ag-background-color: #e9f0dd;
     --ag-foreground-color: #161a11;
-    --ag-border-color: #e1e9d6;
-    --ag-secondary-border-color: #e9efe0;
-    --ag-header-background-color: #ecf2e3;
-    --ag-header-foreground-color: #586051;
-    --ag-odd-row-background-color: #f5f9ee;
-    --ag-row-hover-color: rgba(92, 107, 94, 0.09);
-    --ag-selected-row-background-color: rgba(95, 122, 82, 0.14);
+    --ag-border-color: #d4e0c5;
+    --ag-secondary-border-color: #dbe5cc;
+    --ag-header-background-color: #dde7cd;
+    --ag-header-foreground-color: #525a49;
+    --ag-odd-row-background-color: #e3ecd3;
+    --ag-row-hover-color: rgba(92, 107, 94, 0.14);
+    --ag-selected-row-background-color: rgba(95, 122, 82, 0.2);
     --ag-range-selection-border-color: var(--olive);
     --ag-input-focus-border-color: var(--olive);
     --ag-checkbox-checked-color: var(--olive);

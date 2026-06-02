@@ -31,7 +31,7 @@ export default function Toolbar() {
   const total = list?.rows.length ?? 0;
 
   return (
-    <div className="relative z-30 flex items-center gap-3 border-b border-rule bg-paper/80 px-5 py-3 backdrop-blur">
+    <div className="relative z-30 flex items-center gap-3 border-b border-rule bg-paper px-5 py-3">
       {/* Title */}
       <div className="min-w-0">
         <h1 className="truncate text-md font-semibold text-ink">{list?.name ?? 'No list'}</h1>
